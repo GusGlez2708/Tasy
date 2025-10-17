@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "767904237533",
+    "project_id": "tasy-492bb",
+    "storage_bucket": "tasy-492bb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:767904237533:android:218c3f07f8ef160dbd9834",
+        "android_client_info": {
+          "package_name": "com.example.tasy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCaaBgw0QC_gEx7wno5rMyrB618Me5-b-I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
