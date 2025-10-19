@@ -717,11 +717,9 @@ dev_dependencies:
 
 Con esto, tu archivo `<a href="code-assist-path:c:\dev\tasy\lib\widgets\task_modal.dart" title="c:\dev\tasy\lib\widgets\task_modal.dart">task_modal.dart</a>` podrá encontrar y utilizar correctamente el `NotificationService` que creamos. ¡Avísame si esto soluciona el problema!
 
-
 # Gustavo Gonzalez
 
 mira: C:\dev\tasy> flutter pub get Resolving dependencies... Because tasy depends on flutter_native_timezone_updated_annotations any which doesn't exist (could not find package flutter_native_timezone_updated_annotations at https://pub.dev), version solving failed. Failed to update packages.
-
 
 # Gemini
 
@@ -759,11 +757,9 @@ Ahora el comando debería completarse sin errores, ya que el nombre del paquete 
 
 Lamento mucho la confusión que esto te haya podido causar. ¡Gracias por avisarme del error!
 
-
 # Gustavo Gonzalez
 
 nop: C:\dev\tasy> flutter pub get Resolving dependencies... Because tasy depends on flutter_native_timezone_updated_2 any which doesn't exist (could not find package flutter_native_timezone_updated_2 at https://pub.dev), version solving failed. Failed to update packages.
-
 
 # Gemini
 
@@ -940,11 +936,9 @@ class NotificationService {
 
 Lamento sinceramente las idas y venidas. Esta vez, con el paquete correcto, todo debería funcionar como se espera. ¡Gracias por tu paciencia!
 
-
 # Gustavo Gonzalez
 
 pero en el task modal me sigue saliendo en rojo
-
 
 # Gemini
 
@@ -991,7 +985,6 @@ Si después de mover el archivo el error persiste, prueba a reiniciar tu editor 
 
 ¡Espero que esto lo solucione definitivamente! Avísame si tienes cualquier otro problema.
 
-
 # Gustavo Gonzalez
 
 Estaba yendo bien y se paro: flutter run Launching lib\main.dart on SM A546E in debug mode... Checking the license for package Android SDK Platform 33 in C:\Android\sdk\licenses License for package Android SDK Platform 33 accepted. Preparing "Install Android SDK Platform 33 (revision 3)". "Install Android SDK Platform 33 (revision 3)" ready. Installing Android SDK Platform 33 in C:\Android\sdk\platforms\android-33 "Install Android SDK Platform 33 (revision 3)" complete. "Install Android SDK Platform 33 (revision 3)" finished.
@@ -1003,7 +996,6 @@ FAILURE: Build failed with an exception.
 * Try: > Run with --stacktrace option to get the stack trace. > Run with --info or --debug option to get more log output. > Run with --scan to get full insights. > Get more help at https://help.gradle.org.
 
 BUILD FAILED in 3m 43s Running Gradle task 'assembleDebug'... 224.3s Error: Gradle task assembleDebug failed with exit code 1
-
 
 # Gemini
 
@@ -1056,11 +1048,9 @@ Necesitas editar el archivo `android/app/build.gradle`.
 
 Con estos cambios, el proyecto debería compilar y ejecutarse sin problemas. ¡Avísame si te encuentras con algún otro inconveniente!
 
-
 # Gustavo Gonzalez
 
 en ese archivo no hace lo de dependencies, sale esto
-
 
 # Gemini
 
@@ -1110,7 +1100,6 @@ dependencies {
 
 Ahora sí, con la sintaxis correcta para tu tipo de proyecto, la compilación debería avanzar sin problemas. ¡Gracias por tu paciencia y por señalar la diferencia!
 
-
 # Gustavo Gonzalez
 
 dio error: warning: [options] source value 8 is obsolete and will be removed in a future release warning: [options] target value 8 is obsolete and will be removed in a future release warning: [options] To suppress warnings about obsolete options, use -Xlint:-options. 3 warnings e: file:///C:/Users/Gustavo%20Gonzalez/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_timezone-1.0.8/android/src/main/kotlin/net/wolverinebeach/flutter_timezone/FlutterTimezonePlugin.kt:12:48 Unresolved reference 'Registrar'. e: file:///C:/Users/Gustavo%20Gonzalez/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_timezone-1.0.8/android/src/main/kotlin/net/wolverinebeach/flutter_timezone/FlutterTimezonePlugin.kt:23:37 Unresolved reference 'Registrar'. e: file:///C:/Users/Gustavo%20Gonzalez/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_timezone-1.0.8/android/src/main/kotlin/net/wolverinebeach/flutter_timezone/FlutterTimezonePlugin.kt:25:49 Unresolved reference 'messenger'.
@@ -1121,7 +1110,6 @@ FAILURE: Build failed with an exception.
 * Try: > Run with --stacktrace option to get the stack trace. > Run with --info or --debug option to get more log output. > Run with --scan to get full insights. > Get more help at https://help.gradle.org.
 
 BUILD FAILED in 3m 4s Running Gradle task 'assembleDebug'... 185.4s Error: Gradle task assembleDebug failed with exit code 1
-
 
 # Gemini
 
@@ -1229,7 +1217,6 @@ FAILURE: Build failed with an exception.
 
 BUILD FAILED in 29s Running Gradle task 'assembleDebug'... 29.6s Error: Gradle task assembleDebug failed with exit code 1
 
-
 # Gemini
 
 **Thinking**
@@ -1292,3 +1279,373 @@ tasks.register("clean", Delete) {
 Al forzar el uso de una versión de Kotlin más moderna, el compilador de Gradle sabrá cómo manejar correctamente los plugins compatibles con "v2 embedding", resolviendo el error `Unresolved reference 'Registrar'`.
 
 ¡Avísame si esto soluciona el problema!
+
+# Codigo
+
+import'package:flutter_local_notifications/flutter_local_notifications.dart';
+
+import'package:timezone/data/latest_all.dart'as tz;
+
+import'package:timezone/timezone.dart'as tz;
+
+import'package:tasy/models/task.dart';
+
+// Clase Singleton para gestionar todas las notificaciones
+
+classNotificationService {
+
+  staticfinalNotificationService _notificationService =NotificationService._internal();
+
+  factoryNotificationService() {
+
+    return _notificationService;
+
+  }
+
+  NotificationService._internal();
+
+  finalFlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+
+    FlutterLocalNotificationsPlugin();
+
+  // Canal específico para notificaciones de alta importancia (como las de FCM)
+
+  staticconstAndroidNotificationChannel channel =AndroidNotificationChannel(
+
+    'high_importance_channel', // id
+
+    'Notificaciones Importantes', // title
+
+    description:'Este canal se usa para notificaciones importantes.', // description
+
+    importance:Importance.max,
+
+  );
+
+  Future `<void>` init() async {
+
+    // 1. Inicializar Timezones
+
+    tz.initializeTimeZones();
+
+    // 2. Configuración de inicialización para cada plataforma
+
+    constAndroidInitializationSettings initializationSettingsAndroid =
+
+    AndroidInitializationSettings('ic_notification'); // Usa el nombre de tu icono
+
+    constDarwinInitializationSettings initializationSettingsIOS =
+
+    DarwinInitializationSettings(
+
+    requestSoundPermission:true,
+
+    requestBadgePermission:true,
+
+    requestAlertPermission:true,
+
+    );
+
+    constInitializationSettings initializationSettings =InitializationSettings(
+
+    android: initializationSettingsAndroid,
+
+    iOS: initializationSettingsIOS,
+
+    );
+
+    // 3. Inicializar el plugin
+
+    await flutterLocalNotificationsPlugin.initialize(initializationSettings);
+
+    // 4. Crear el canal de notificaciones para Android
+
+    await flutterLocalNotificationsPlugin
+
+    .resolvePlatformSpecificImplementation<
+
+    AndroidFlutterLocalNotificationsPlugin>()
+
+    ?.createNotificationChannel(channel);
+
+    // 5. Solicitar permisos (especialmente para Android 13+ e iOS)
+
+    awaitrequestPermissions();
+
+  }
+
+  Future `<void>` requestPermissions() async {
+
+    await flutterLocalNotificationsPlugin
+
+    .resolvePlatformSpecificImplementation<
+
+    IOSFlutterLocalNotificationsPlugin>()
+
+    ?.requestPermissions(
+
+    alert:true,
+
+    badge:true,
+
+    sound:true,
+
+    );
+
+    await flutterLocalNotificationsPlugin
+
+    .resolvePlatformSpecificImplementation<
+
+    AndroidFlutterLocalNotificationsPlugin>()
+
+    ?.requestNotificationsPermission();
+
+  }
+
+  // --- NUEVO MÉTODO PARA MOSTRAR NOTIFICACIONES DE FCM ---
+
+  Future `<void>` showFcmNotification({
+
+    requiredint id,
+
+    requiredString title,
+
+    requiredString body,
+
+    String? payload,
+
+  }) async {
+
+    final notificationDetails =NotificationDetails(
+
+    android:AndroidNotificationDetails(
+
+    channel.id,
+
+    channel.name,
+
+    channelDescription: channel.description,
+
+    icon:'ic_notification', // Asegúrate de que este icono exista
+
+    importance:Importance.max,
+
+    priority:Priority.high,
+
+    ),
+
+    iOS:constDarwinNotificationDetails(
+
+    presentAlert:true,
+
+    presentBadge:true,
+
+    presentSound:true,
+
+    ),
+
+    );
+
+    await flutterLocalNotificationsPlugin.show(
+
+    id,
+
+    title,
+
+    body,
+
+    notificationDetails,
+
+    payload: payload,
+
+    );
+
+  }
+
+  // --- MÉTODOS EXISTENTES PARA PROGRAMAR TAREAS (SIN CAMBIOS) ---
+
+Future `<void>` cancelTaskNotifications(String taskId) async {
+
+    await flutterLocalNotificationsPlugin.cancel(taskId.hashCode);       // Notificación final
+
+    await flutterLocalNotificationsPlugin.cancel(taskId.hashCode +1); // Recordatorio En Progreso
+
+    await flutterLocalNotificationsPlugin.cancel(taskId.hashCode +2); // Notificación urgente
+
+    // Cancelamos también los 4 posibles recordatorios diarios
+
+    for (int i =1; i <=4; i++) {
+
+    await flutterLocalNotificationsPlugin.cancel(taskId.hashCode +10+ i);
+
+    }
+
+}
+
+// Método para programar las notificaciones de forma inteligente
+
+Future `<void>` scheduleTaskNotifications(Task task) async {
+
+    // 1. Siempre cancelamos cualquier notificación vieja que exista para esta tarea.
+
+    awaitcancelTaskNotifications(task.id);
+
+    final now = tz.TZDateTime.now(tz.local);
+
+    final dueDate = tz.TZDateTime.from(task.dueDate, tz.local);
+
+    // 2. Si la tarea está terminada o la fecha ya pasó, no programamos nada.
+
+    if (task.status =='Terminada'|| dueDate.isBefore(now)) {
+
+    return;
+
+    }
+
+    constAndroidNotificationDetails androidDetails =AndroidNotificationDetails(
+
+    'task_channel',
+
+    'Recordatorios de Tareas',
+
+    channelDescription:'Notificaciones para recordar tareas pendientes.',
+
+    importance:Importance.max,
+
+    priority:Priority.high,
+
+    );
+
+    constNotificationDetails notificationDetails =
+
+    NotificationDetails(android: androidDetails);
+
+    // 3. Lógica de programación según el ESTADO
+
+    // --- NUEVA REGLA PARA TAREAS "ACTIVAS" ---
+
+    if (task.status =='Activa') {
+
+    // Programamos un recordatorio diario para los últimos 4 días.
+
+    for (int i =1; i <=4; i++) {
+
+    final dailyReminderTime = dueDate.subtract(Duration(days: i));
+
+    // Solo programamos si la fecha del recordatorio es en el futuro
+
+    if (dailyReminderTime.isAfter(now)) {
+
+    await flutterLocalNotificationsPlugin.zonedSchedule(
+
+    task.id.hashCode +10+ i, // ID único para cada día
+
+    '¡Tarea pendiente! ⏰',
+
+    "Recuerda empezar la tarea '${task.title}'. Vence en ${i} día(s).",
+
+    dailyReminderTime,
+
+    notificationDetails,
+
+    uiLocalNotificationDateInterpretation:UILocalNotificationDateInterpretation.absoluteTime,
+
+    androidScheduleMode:AndroidScheduleMode.exactAllowWhileIdle,
+
+    );
+
+    }
+
+    }
+
+    }
+
+    // REGLA EXISTENTE PARA TAREAS "EN PROGRESO"
+
+    elseif (task.status =='En Progreso') {
+
+    final timeDifference = dueDate.difference(now);
+
+    if (timeDifference.inHours >=12) {
+
+    final reminderTime = now.add(constDuration(hours:12));
+
+    if(reminderTime.isBefore(dueDate)) {
+
+    await flutterLocalNotificationsPlugin.zonedSchedule(
+
+    task.id.hashCode +1,
+
+    'Recordatorio de Tarea 📝',
+
+    "No olvides seguir trabajando en '${task.title}'.",
+
+    reminderTime,
+
+    notificationDetails,
+
+    uiLocalNotificationDateInterpretation:UILocalNotificationDateInterpretation.absoluteTime,
+
+    androidScheduleMode:AndroidScheduleMode.exactAllowWhileIdle,
+
+    );
+
+    }
+
+    }
+
+    }
+
+    // 4. Lógica de urgencia (se aplica a cualquier estado)
+
+    if (dueDate.difference(now).inHours <4) {
+
+    final urgentTime = dueDate.subtract(constDuration(minutes:30));
+
+    if (urgentTime.isAfter(now)) {
+
+    await flutterLocalNotificationsPlugin.zonedSchedule(
+
+    task.id.hashCode +2,
+
+    '¡Tarea Urgente! 🚨',
+
+    "La tarea '${task.title}' vence muy pronto.",
+
+    urgentTime,
+
+    notificationDetails,
+
+    uiLocalNotificationDateInterpretation:UILocalNotificationDateInterpretation.absoluteTime,
+
+    androidScheduleMode:AndroidScheduleMode.exactAllowWhileIdle,
+
+    );
+
+    }
+
+    }
+
+    // 5. SIEMPRE programamos la notificación de vencimiento final.
+
+    await flutterLocalNotificationsPlugin.zonedSchedule(
+
+    task.id.hashCode,
+
+    '¡La tarea ha vencido!',
+
+    "El plazo para tu tarea '${task.title}' ha terminado.",
+
+    dueDate,
+
+    notificationDetails,
+
+    uiLocalNotificationDateInterpretation:UILocalNotificationDateInterpretation.absoluteTime,
+
+    androidScheduleMode:AndroidScheduleMode.exactAllowWhileIdle,
+
+    );
+
+}
+
+}

@@ -150,39 +150,23 @@ Future<void> scheduleTaskNotifications(Task task) async {
     // 3. Lógica de programación general (ya no depende del estado)
 
     // --- REGLA GENERAL PARA RECORDATORIOS DIARIOS ---
-    // Se programa un recordatorio diario a las 9 AM si la tarea vence en los próximos 4 días.
-    int dailyNotificationCount = 0;
-    for (int i = 0; i < 4; i++) { // Iteramos sobre los próximos 4 días.
-      final dayToScheduleFor = now.add(Duration(days: i));
-      
-      final specificReminderTime = tz.TZDateTime(
-        tz.local,
-        dayToScheduleFor.year,
-        dayToScheduleFor.month,
-        dayToScheduleFor.day,
-        9, // 9 AM
-      );
+    // Se programa un recordatorio diario para 1, 2, 3 y 4 días antes de la fecha de vencimiento.
+    int dailyReminderCount = 0; // Usar un nombre de variable único
+    for (int i = 1; i <= 4; i++) { // 4 recordatorios: 1, 2, 3, 4 días antes
+      final reminderTime = dueDate.subtract(Duration(days: i));
 
-      // Si estamos revisando "hoy" (i=0) y ya pasaron las 9 AM, saltamos al siguiente día.
-      if (i == 0 && specificReminderTime.isBefore(now)) {
-        continue;
-      }
-
-      // Solo programamos si la hora del recordatorio es ANTES de la fecha de vencimiento.
-      if (specificReminderTime.isBefore(dueDate)) {
-        // Calculamos los días restantes para el mensaje.
-        final daysUntilDue = (dueDate.difference(specificReminderTime).inHours / 24).ceil();
-
+      // Solo programar si el recordatorio es en el futuro.
+      if (reminderTime.isAfter(now)) {
         await flutterLocalNotificationsPlugin.zonedSchedule(
-          task.id.hashCode + 11 + dailyNotificationCount, // ID único secuencial
+          task.id.hashCode + 11 + dailyReminderCount, // ID único secuencial
           '¡Tarea pendiente! ⏰',
-          "Recuerda la tarea '${task.title}'. Vence en $daysUntilDue día(s).",
-          specificReminderTime,
+          "Recuerda la tarea '${task.title}'. Vence en $i día(s).",
+          reminderTime,
           notificationDetails,
           uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
           androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
         );
-        dailyNotificationCount++;
+        dailyReminderCount++;
       }
     }
     
