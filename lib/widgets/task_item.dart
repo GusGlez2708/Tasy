@@ -6,6 +6,7 @@ import 'package:tasy/models/task.dart';
 import 'package:tasy/providers/app_provider.dart';
 
 import 'package:tasy/widgets/task_modal.dart';
+import 'package:tasy/services/notification_service.dart';
 
 class TaskItem extends StatelessWidget {
   final Task task;
@@ -23,6 +24,7 @@ class TaskItem extends StatelessWidget {
       direction: DismissDirection.startToEnd,
       onDismissed: (direction) {
         appProvider.moveTaskToTrash(task.id);
+        NotificationService().cancelTaskNotifications(task.id);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('"${task.title}" movida a la papelera.'),

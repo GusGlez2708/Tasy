@@ -4,6 +4,7 @@ import 'package:tasy/providers/app_provider.dart';
 import 'package:tasy/screens/layout.dart';
 import 'package:tasy/services/notification_service.dart';
 import 'package:tasy/models/theme_type.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 Future<void> main() async {
   // Asegura que los servicios de plugins estén inicializados antes de correr la app
@@ -11,6 +12,9 @@ Future<void> main() async {
 
   // Inicializa nuestro servicio de notificaciones
   await NotificationService().init();
+
+  // Inicializa los datos de formato de fecha para el locale 'es'
+  await initializeDateFormatting('es');
 
   // Corre la aplicación
   runApp(const MyApp());

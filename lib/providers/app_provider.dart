@@ -64,7 +64,25 @@ class AppProvider with ChangeNotifier {
   ThemeType get theme => _theme;
 
   AppProvider() {
-    loadState();
+    loadState().then((_) {
+      _checkAndCompleteOverdueTasks();
+    });
+  }
+
+  void _checkAndCompleteOverdueTasks() {
+    final now = DateTime.now();
+    bool changed = false;
+    for (int i = 0; i < _tasks.length; i++) {
+      final task = _tasks[i];
+      if (task.status != TaskStatus.completed && task.dueDate.isBefore(now)) {
+        _tasks[i] = task.copyWith(status: TaskStatus.completed, completedAt: now);
+        NotificationService().cancelTaskNotifications(task.id);
+        changed = true;
+      }
+    }
+    if (changed) {
+      _saveAndNotify();
+    }
   }
 
   // --- State Modification Methods (Actions) ---

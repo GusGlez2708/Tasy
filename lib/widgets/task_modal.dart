@@ -84,7 +84,11 @@ class _TaskModalState extends State<TaskModal> {
           folderId: currentFolderId,
         );
         appProvider.addTask(newTask);
-        NotificationService().scheduleTaskNotifications(newTask);
+        if (_status == TaskStatus.completed) {
+          NotificationService().cancelTaskNotifications(newTask.id);
+        } else {
+          NotificationService().scheduleTaskNotifications(newTask);
+        }
       } else {
         // Update existing task
         final updatedTask = Task(
@@ -99,7 +103,11 @@ class _TaskModalState extends State<TaskModal> {
               : (_status != TaskStatus.completed ? null : widget.task!.completedAt),
         );
         appProvider.updateTask(updatedTask);
-        NotificationService().scheduleTaskNotifications(updatedTask);
+        if (_status == TaskStatus.completed) {
+          NotificationService().cancelTaskNotifications(updatedTask.id);
+        } else {
+          NotificationService().scheduleTaskNotifications(updatedTask);
+        }
       }
       Navigator.pop(context);
     }
@@ -112,57 +120,59 @@ class _TaskModalState extends State<TaskModal> {
       padding: const EdgeInsets.all(24.0),
       child: Form(
         key: _formKey,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(widget.task == null ? 'Nueva Tarea' : 'Editar Tarea', style: theme.textTheme.headlineSmall),
-            const SizedBox(height: 24),
-            TextFormField(
-              initialValue: _title,
-              decoration: const InputDecoration(labelText: 'Título', border: OutlineInputBorder()),
-              validator: (value) => value!.trim().isEmpty ? 'El título no puede estar vacío' : null,
-              onSaved: (value) => _title = value!,
-            ),
-            const SizedBox(height: 16),
-            TextFormField(
-              initialValue: _description,
-              decoration: const InputDecoration(labelText: 'Descripción', border: OutlineInputBorder()),
-              maxLines: 3,
-              onSaved: (value) => _description = value!,
-            ),
-            const SizedBox(height: 16),
-            DropdownButtonFormField<TaskStatus>(
-              value: _status,
-              items: TaskStatus.values.map((status) {
-                return DropdownMenuItem(
-                  value: status,
-                  child: Text(AppConstants.statusNames[status]!),
-                );
-              }).toList(),
-              onChanged: (value) => setState(() => _status = value!),
-              decoration: const InputDecoration(labelText: 'Estado', border: OutlineInputBorder()),
-            ),
-            const SizedBox(height: 16),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Fecha Límite'),
-              subtitle: Text(DateFormat("d 'de' MMMM, yyyy HH:mm", 'es').format(_dueDate)),
-              trailing: const Icon(Icons.calendar_today),
-              onTap: _pickDateTime,
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: _submitForm,
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
-                child: const Text('Guardar Cambios'),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(widget.task == null ? 'Nueva Tarea' : 'Editar Tarea', style: theme.textTheme.headlineSmall),
+              const SizedBox(height: 24),
+              TextFormField(
+                initialValue: _title,
+                decoration: const InputDecoration(labelText: 'Título', border: OutlineInputBorder()),
+                validator: (value) => value!.trim().isEmpty ? 'El título no puede estar vacío' : null,
+                onSaved: (value) => _title = value!,
               ),
-            ),
-          ],
+              const SizedBox(height: 16),
+              TextFormField(
+                initialValue: _description,
+                decoration: const InputDecoration(labelText: 'Descripción', border: OutlineInputBorder()),
+                maxLines: 3,
+                onSaved: (value) => _description = value!,
+              ),
+              const SizedBox(height: 16),
+              DropdownButtonFormField<TaskStatus>(
+                value: _status,
+                items: TaskStatus.values.map((status) {
+                  return DropdownMenuItem(
+                    value: status,
+                    child: Text(AppConstants.statusNames[status]!),
+                  );
+                }).toList(),
+                onChanged: (value) => setState(() => _status = value!),
+                decoration: const InputDecoration(labelText: 'Estado', border: OutlineInputBorder()),
+              ),
+              const SizedBox(height: 16),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Fecha Límite'),
+                subtitle: Text(DateFormat("d 'de' MMMM, yyyy HH:mm", 'es').format(_dueDate)),
+                trailing: const Icon(Icons.calendar_today),
+                onTap: _pickDateTime,
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: _submitForm,
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                  ),
+                  child: const Text('Guardar Cambios'),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

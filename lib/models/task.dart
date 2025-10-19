@@ -42,4 +42,24 @@ class Task {
       'completedAt': completedAt?.toIso8601String(),
     };
   }
+
+  Task copyWith({
+    String? id,
+    String? title,
+    String? description,
+    DateTime? dueDate,
+    TaskStatus? status,
+    String? folderId,
+    DateTime? completedAt,
+  }) {
+    return Task(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      dueDate: dueDate ?? this.dueDate,
+      status: status ?? this.status,
+      folderId: folderId ?? this.folderId,
+      completedAt: completedAt ?? this.completedAt,
+    );
+  }
 }
